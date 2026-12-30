@@ -1,0 +1,31 @@
+=== 1. Output lệnh `npm test` sau Commit 2 (sau khi sửa server/index.js) ===
+
+> test
+> node --test
+
+...
+    # Subtest: detects partial conflict when a later week of a recurring booking overlaps an existing single booking
+    ok 15 - detects partial conflict when a later week of a recurring booking overlaps an existing single booking
+    # Subtest: detects partial conflict when only the first week of a recurring booking is already booked
+    ok 16 - detects partial conflict when only the first week of a recurring booking is already booked
+    1..16
+ok 1 - Booking API
+ok 2 - date helpers
+ok 3 - Booking API safety
+1..3
+# tests 29
+# suites 3
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+
+=== 2. Output lệnh `node scripts/find-overlaps.js` sau khi sửa ===
+
+┌─────────┬─────────┬──────────┬────────┬──────────────┬───────────────┬───────────────┐
+│ (index) │ firstId │ secondId │ roomId │ date         │ firstSlot     │ secondSlot    │
+├─────────┼─────────┼──────────┼────────┼──────────────┼───────────────┼───────────────┤
+│ 0       │ 5       │ 7        │ 1      │ '2027-03-29' │ '09:00-10:00' │ '09:00-10:00' │
+└─────────┴─────────┴──────────┴────────┴──────────────┴───────────────┴───────────────┘
+1 overlapping pair(s)

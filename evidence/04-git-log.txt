@@ -1,0 +1,47 @@
+﻿commit 3869d562f1e3be21bb004006dcdafb02c8dc9e0f
+Author: Longle183 <lethanhlong1224@gmail.com>
+Date:   Wed Dec 30 14:45:56 2026 +0700
+
+    fix: check conflict against candidateDate in weekly recurring bookings
+
+ server/index.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 222304532ef7425d0e945b7ea9f786145c08b12f
+Author: Longle183 <lethanhlong1224@gmail.com>
+Date:   Wed Dec 30 14:45:36 2026 +0700
+
+    test: add failing tests for recurring booking partial conflict detection
+
+ tests/booking.api.test.js | 90 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 90 insertions(+)
+
+commit ccc330685f1ab37dd82793da5ebfab16448e9d6d
+Author: Longle183 <lethanhlong1224@gmail.com>
+Date:   Wed Dec 30 14:41:47 2026 +0700
+
+    chore: initial project baseline
+
+ .gitignore                |    3 +
+ AGENTS.md                 |   14 +
+ docs/incident.md          |    5 +
+ index.html                |   12 +
+ package-lock.json         | 1795 +++++++++++++++++++++++++++++++++++++++++++++
+ package.json              |   23 +
+ scripts/find-overlaps.js  |   16 +
+ server/db.js              |   31 +
+ server/index.js           |  301 ++++++++
+ src/App.jsx               |   51 ++
+ src/BookingForm.jsx       |  243 ++++++
+ src/DateField.jsx         |   31 +
+ src/MyBookingsView.jsx    |  160 ++++
+ src/RoomsView.jsx         |   88 +++
+ src/date.js               |   50 ++
+ src/main.jsx              |    5 +
+ src/styles.css            |  428 +++++++++++
+ tests/booking.api.test.js |  588 +++++++++++++++
+ tests/date.test.js        |   60 ++
+ tests/safety.api.test.js  |   59 ++
+ tests/server-helper.js    |   56 ++
+ vite.config.js            |    4 +
+ 22 files changed, 4023 insertions(+)

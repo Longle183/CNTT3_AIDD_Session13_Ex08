@@ -1,0 +1,35 @@
+=== 1. Tái hiện trên web (http://localhost:5191) ===
+
+[Kịch bản gốc — Phòng Sen (roomId = 1)]
+- Bước 1 (lịch lẻ): Phòng Sen, "Lịch lẻ của anh Minh", 29/03/2027, 09:00-10:00, không lặp
+  -> POST /api/bookings => 201 Created
+  -> Giao diện: "Đã đặt phòng" (không có hộp thoại trùng)
+- Bước 2 (lịch lặp): Phòng Sen, "Lịch lặp của chị Hà", bắt đầu 22/03/2027, 09:00-10:00, lặp hằng tuần 4 tuần
+  -> POST /api/bookings => 201 Created
+  -> Giao diện: "Đã đặt 4 buổi hằng tuần" (KHÔNG hiện hộp thoại hỏi trùng lịch dù 29/03/2027 đã có lịch!)
+
+[Kịch bản đảo thứ tự — Phòng Trúc (roomId = 2)]
+- Bước 1 (lịch lặp): Phòng Trúc, "Lịch lặp đặt trước", bắt đầu 22/03/2027, 09:00-10:00, lặp hằng tuần 4 tuần
+  -> POST /api/bookings => 201 Created
+  -> Giao diện: "Đã đặt 4 buổi hằng tuần"
+- Bước 2 (lịch lẻ): Phòng Trúc, "Lịch lẻ đặt sau", 29/03/2027, 09:00-10:00, không lặp
+  -> POST /api/bookings => 409 Conflict
+  -> Giao diện: "Phòng đã có người đặt trong giờ này"
+
+[Màn hình "Phòng họp" lọc ngày 29/03/2027]
+- Phòng Sen (Sức chứa: 6 người):
+  - 09:00–10:00 đã đặt
+  - 09:00–10:00 đã đặt   <-- TRÙNG LỊCH
+- Phòng Trúc (Sức chứa: 10 người):
+  - 09:00–10:00 đã đặt
+- Phòng Mai (Sức chứa: 20 người):
+  - Còn trống cả ngày
+
+=== 2. Output lệnh `node scripts/find-overlaps.js` (trước khi sửa) ===
+
+┌─────────┬─────────┬──────────┬────────┬──────────────┬───────────────┬───────────────┐
+│ (index) │ firstId │ secondId │ roomId │ date         │ firstSlot     │ secondSlot    │
+├─────────┼─────────┼──────────┼────────┼──────────────┼───────────────┼───────────────┤
+│ 0       │ 5       │ 7        │ 1      │ '2027-03-29' │ '09:00-10:00' │ '09:00-10:00' │
+└─────────┴─────────┴──────────┴────────┴──────────────┴───────────────┴───────────────┘
+1 overlapping pair(s)

@@ -1,0 +1,45 @@
+=== Output lệnh `npm test` sau Commit 1 (test trượt trước khi sửa) ===
+
+> test
+> node --test
+
+...
+    # Subtest: detects partial conflict when a later week of a recurring booking overlaps an existing single booking
+    not ok 15 - detects partial conflict when a later week of a recurring booking overlaps an existing single booking
+      ---
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+
+        201 !== 409
+
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 201
+      operator: 'strictEqual'
+      ...
+    # Subtest: detects partial conflict when only the first week of a recurring booking is already booked
+    not ok 16 - detects partial conflict when only the first week of a recurring booking is already booked
+      ---
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+
+        + undefined
+        - true
+
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: 'strictEqual'
+      ...
+1..3
+# tests 29
+# suites 3
+# pass 27
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
